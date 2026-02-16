@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shakthi's Personal CRM - Balanced High Performance</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .header {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .header h1 { font-size: 28px; color: #667eea; margin-bottom: 10px; }
+        .header p { color: #666; }
+        .date { font-size: 14px; color: #999; margin-top: 10px; }
+        
+        .score-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .score-label { font-size: 14px; color: #999; text-transform: uppercase; letter-spacing: 1px; }
+        .score-value { 
+            font-size: 72px; 
+            font-weight: bold; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 10px 0;
+        }
+        .score-status { font-size: 18px; color: #667eea; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 20px; }
+        
+        .card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .card h3 { font-size: 14px; color: #999; text-transform: uppercase; margin-bottom: 15px; }
+        .card .value { font-size: 36px; font-weight: bold; color: #333; }
+        .card .label { font-size: 14px; color: #666; margin-top: 5px; }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: white;
+            margin: 30px 0 15px;
+            font-weight: 600;
+        }
+        
+        .input-group {
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn:hover { opacity: 0.9; }
+        
+        .log-entry {
+            background: rgba(255,255,255,0.9);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .log-entry .time { font-size: 12px; color: #999; }
+        .log-entry .content { font-size: 14px; color: #333; margin-top: 5px; }
+        
+        .tips {
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .tips h3 { color: #667eea; margin-bottom: 10px; }
+        .tips ul { margin-left: 20px; color: #666; }
+        .tips li { margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>⚡ Personal CRM</h1>
+            <p>Balanced High Performance Dashboard</p>
+            <div class="date" id="currentDate"></div>
+        </div>
+        
+        <!-- Balance Score -->
+        <div class="score-card">
+            <div class="score-label">Today's Balance Score</div>
+            <div class="score-value" id="balanceScore">--</div>
+            <div class="score-status" id="scoreStatus">Track your metrics below</div>
+        </div>
+        
+        <!-- Stats Grid -->
+        <div class="grid">
+            <div class="card">
+                <h3>😴 Sleep</h3>
+                <div class="value" id="sleepValue">--</div>
+                <div class="label">hours last night</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="sleepBar" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>💪 Exercise</h3>
+                <div class="value" id="exerciseValue">--</div>
+                <div class="label">minutes today</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="exerciseBar" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>🧠 Deep Work</h3>
+                <div class="value" id="deepWorkValue">--</div>
+                <div class="label">hours today</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="deepWorkBar" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>⚡ Energy</h3>
+                <div class="value" id="energyValue">--</div>
+                <div class="label">out of 10</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="energyBar" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Input Forms -->
+        <div class="section-title">📝 Log Today's Data</div>
+        
+        <div class="input-group">
+            <label>Sleep (hours)</label>
+            <input type="number" id="sleepInput" min="0" max="12" step="0.5" placeholder="7.5">
+        </div>
+        
+        <div class="input-group">
+            <label>Exercise (minutes)</label>
+            <input type="number" id="exerciseInput" min="0" max="180" placeholder="30">
+        </div>
+        
+        <div class="input-group">
+            <label>Deep Work (hours)</label>
+            <input type="number" id="deepWorkInput" min="0" max="12" step="0.5" placeholder="4">
+        </div>
+        
+        <div class="input-group">
+            <label>Energy Level (1-10)</label>
+            <select id="energyInput">
+                <option value="">Select energy level...</option>
+                <option value="1">1 - Exhausted</option>
+                <option value="2">2 - Very Low</option>
+                <option value="3">3 - Low</option>
+                <option value="4">4 - Below Average</option>
+                <option value="5">5 - Average</option>
+                <option value="6">6 - Above Average</option>
+                <option value="7">7 - Good</option>
+                <option value="8">8 - Great</option>
+                <option value="9">9 - Excellent</option>
+                <option value="10">10 - Peak</option>
+            </select>
+        </div>
+        
+        <button class="btn" onclick="saveData()">💾 Save Today's Data</button>
+        
+        <!-- Recent Logs -->
+        <div class="section-title">📊 Recent Logs</div>
+        <div id="logsContainer">
+            <div class="log-entry">
+                <div class="time">No data yet</div>
+                <div class="content">Start tracking your metrics above!</div>
+            </div>
+        </div>
+        
+        <!-- Tips -->
+        <div class="tips">
+            <h3>💡 Balanced High Performance Tips</h3>
+            <ul>
+                <li>Aim for 7-8 hours of sleep (non-negotiable)</li>
+                <li>Target 4-6 hours of deep work daily</li>
+                <li>30+ minutes exercise boosts energy by 20%</li>
+                <li>Track energy to find your peak performance windows</li>
+                <li>Review weekly, adjust for sustainability</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-IN', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        
+        // Load saved data
+        let logs = JSON.parse(localStorage.getItem('crmLogs') || '[]');
+        updateDisplay();
+        
+        function saveData() {
+            const sleep = parseFloat(document.getElementById('sleepInput').value) || 0;
+            const exercise = parseInt(document.getElementById('exerciseInput').value) || 0;
+            const deepWork = parseFloat(document.getElementById('deepWorkInput').value) || 0;
+            const energy = parseInt(document.getElementById('energyInput').value) || 0;
+            
+            if (!sleep && !exercise && !deepWork && !energy) {
+                alert('Please enter at least one metric!');
+                return;
+            }
+            
+            const log = {
+                date: new Date().toISOString(),
+                sleep,
+                exercise,
+                deepWork,
+                energy,
+                balanceScore: calculateBalanceScore(sleep, exercise, deepWork, energy)
+            };
+            
+            logs.unshift(log);
+            localStorage.setItem('crmLogs', JSON.stringify(logs));
+            
+            // Clear inputs
+            document.getElementById('sleepInput').value = '';
+            document.getElementById('exerciseInput').value = '';
+            document.getElementById('deepWorkInput').value = '';
+            document.getElementById('energyInput').value = '';
+            
+            updateDisplay();
+            alert('Data saved!');
+        }
+        
+        function calculateBalanceScore(sleep, exercise, deepWork, energy) {
+            // Sleep: 0-100 (8 hours = 100)
+            const sleepScore = Math.min((sleep / 8) * 100, 100);
+            // Exercise: 0-100 (30 min = 100)
+            const exerciseScore = Math.min((exercise / 30) * 100, 100);
+            // Deep Work: 0-100 (5 hours = 100)
+            const deepWorkScore = Math.min((deepWork / 5) * 100, 100);
+            // Energy: 0-100 (7+ = 100)
+            const energyScore = (energy / 10) * 100;
+            
+            // Weighted average: Sleep 30%, Exercise 20%, Deep Work 30%, Energy 20%
+            return Math.round((sleepScore * 0.3 + exerciseScore * 0.2 + deepWorkScore * 0.3 + energyScore * 0.2));
+        }
+        
+        function updateDisplay() {
+            if (logs.length === 0) return;
+            
+            const latest = logs[0];
+            
+            // Update score
+            document.getElementById('balanceScore').textContent = latest.balanceScore || '--';
+            const status = latest.balanceScore >= 80 ? '🟢 Excellent Balance' :
+                          latest.balanceScore >= 60 ? '🟡 Good Balance' :
+                          latest.balanceScore >= 40 ? '🟠 Needs Improvement' : '🔴 Critical';
+            document.getElementById('scoreStatus').textContent = status;
+            
+            // Update cards
+            document.getElementById('sleepValue').textContent = latest.sleep || '--';
+            document.getElementById('sleepBar').style.width = Math.min((latest.sleep / 8) * 100, 100) + '%';
+            
+            document.getElementById('exerciseValue').textContent = latest.exercise || '--';
+            document.getElementById('exerciseBar').style.width = Math.min((latest.exercise / 30) * 100, 100) + '%';
+            
+            document.getElementById('deepWorkValue').textContent = latest.deepWork || '--';
+            document.getElementById('deepWorkBar').style.width = Math.min((latest.deepWork / 5) * 100, 100) + '%';
+            
+            document.getElementById('energyValue').textContent = latest.energy || '--';
+            document.getElementById('energyBar').style.width = (latest.energy * 10) + '%';
+            
+            // Update logs
+            const container = document.getElementById('logsContainer');
+            container.innerHTML = logs.slice(0, 7).map(log => {
+                const date = new Date(log.date).toLocaleDateString('en-IN');
+                return `
+                    <div class="log-entry">
+                        <div class="time">${date}</div>
+                        <div class="content">
+                            Balance: ${log.balanceScore} | 
+                            Sleep: ${log.sleep}h | 
+                            Exercise: ${log.exercise}min | 
+                            Deep Work: ${log.deepWork}h | 
+                            Energy: ${log.energy}/10
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>
